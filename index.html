@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>BOMBSKUY</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<div id="wrap">
+
+  <!-- WELCOME -->
+  <div id="welcomeScreen" class="screen">
+    <h1>💣 BOMBSKUY</h1>
+    <input type="text" id="usernameInput" placeholder="Input Username" maxlength="20">
+    <div class="row">
+      <button id="btnPlay" disabled>Play Game</button>
+      <button id="btnInstr">Instruction</button>
+    </div>
+  </div>
+
+  <!-- DIFFICULTY -->
+  <div id="diffScreen" class="screen hide">
+    <h2>Select Difficulty</h2>
+    <button id="btnEasy"   class="easy">Easy   (1 Dog)</button>
+    <button id="btnMedium" class="med" >Medium (2 Dogs)</button>
+    <button id="btnHard"   class="hard">Hard   (3 Dogs)</button>
+  </div>
+
+  <!-- COUNTDOWN -->
+  <div id="countdownScreen" class="screen hide">
+    <p>Get Ready!</p>
+    <div id="cdNum">3</div>
+  </div>
+
+  <!-- GAME -->
+  <div id="gameArea" class="hide">
+    <canvas id="gameCanvas"></canvas>
+    <div id="hud">
+      <b>BOMBSKUY</b>
+      <p>Player: <span id="hudName"></span></p>
+      <p>Time: <span id="hudTime">00:00</span></p>
+      <div id="hearts">❤️❤️❤️</div>
+      <p>💥 <span id="sWalls">0</span></p>
+      <p>🧨 <span id="sTnt">0</span></p>
+      <p>🧊 <span id="sIce">0</span></p>
+    </div>
+  </div>
+
+  <!-- PAUSE -->
+  <div id="pauseScreen" class="screen hide">
+    <h2>⏸ PAUSED</h2>
+    <p>Press ESC or click Continue</p>
+    <button id="btnContinue">Continue</button>
+  </div>
+
+  <!-- GAME OVER -->
+  <div id="gameoverScreen" class="screen hide">
+    <h2>Game Over!</h2>
+    <p>Player: <span id="goName"></span> | Time: <span id="goTime"></span></p>
+    <p>💥<span id="goWalls"></span> 🧨<span id="goTnt"></span> 🧊<span id="goIce"></span></p>
+    <div class="row">
+      <button id="btnSave">Save Score</button>
+      <button id="btnGoLB">Leaderboards</button>
+    </div>
+  </div>
+
+  <!-- LEADERBOARD -->
+  <div id="lbScreen" class="screen hide">
+    <h2>🏆 Leaderboards</h2>
+    <table id="lbTable">
+      <thead><tr><th>#</th><th>Player</th><th>Time</th><th>💥</th><th>🧨</th><th>🧊</th></tr></thead>
+      <tbody id="lbBody"></tbody>
+    </table>
+    <div class="row">
+      <button id="btnAgain">Play Again</button>
+      <button id="btnReset">Reset</button>
+    </div>
+  </div>
+
+  <!-- INSTRUCTION MODAL -->
+  <div id="instrModal" class="hide">
+    <div id="instrBox">
+      <button id="btnClose">✕</button>
+      <h3>How to Play</h3>
+      <ol>
+        <li>Input username &amp; select difficulty</li>
+        <li>Move: WASD / Arrow Keys</li>
+        <li>Place bomb: Space</li>
+        <li>Destroy walls &amp; blow up dogs</li>
+        <li>Avoid explosions &amp; dogs!</li>
+        <li>Pause: ESC</li>
+      </ol>
+    </div>
+  </div>
+
+</div>
+
+<script src="js/game.js"></script>
+</body>
+</html>
